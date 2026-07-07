@@ -1,4 +1,4 @@
-# 300 Indonesian Words &amp; Expressions
+# Pocket Indonesian
 
 A friendly, interactive pocket guide for travelers and curious beginners learning
 Indonesian — with tap-to-hear pronunciation, spaced-repetition flashcards, quizzes,

@@ -1,5 +1,5 @@
 /* ============================================================
-   300 Indonesian Words — app logic (vanilla JS, no framework)
+   Pocket Indonesian — app logic (vanilla JS, no framework)
    ============================================================ */
 (function () {
   "use strict";
@@ -684,7 +684,7 @@
   function buildPrintBook() {
     var el = document.getElementById("print-book");
     var html = '<div class="pcover"><div class="kicker">A friendly pocket guide</div>' +
-      '<h1>300 Indonesian Words &amp; Expressions</h1><p style="font-size:15px;color:#6B6153">For travelers and curious beginners · pronunciation, meanings &amp; examples</p></div>';
+      '<h1>Pocket Indonesian</h1><p style="font-size:15px;color:#6B6153">300 words &amp; expressions for travelers and curious beginners · pronunciation, meanings &amp; examples</p></div>';
     CATEGORIES.forEach(function (c, i) {
       html += '<div class="pchap"><div class="kicker">Chapter ' + (i + 1) + " · words " + c.start + "–" + c.end + '</div>' +
         "<h2>" + esc(c.title) + '</h2><p class="pnote">' + esc(c.note) + "</p>";
