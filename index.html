@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>300 Indonesian Words &amp; Expressions</title>
+  <meta name="description" content="A friendly pocket guide to 300 Indonesian words — with audio, flashcards, quizzes and a grammar primer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Mulish:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <button class="brand" data-act="home">
+        <span class="brand-num">300</span>
+        <span class="brand-name">Indonesian Words</span>
+      </button>
+      <nav id="nav" class="nav"></nav>
+      <div class="bar-right">
+        <input id="search" class="search" type="text" placeholder="Search..." autocomplete="off">
+        <button id="theme-btn" class="icon-btn" title="Change theme" data-act="theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+        <button id="progress-chip" class="chip" title="Your progress" data-act="progress"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <footer class="site-footer">
+    <span>300 Indonesian Words &amp; Expressions — a friendly pocket guide.</span>
+  </footer>
+
+  <!-- Printable book (built on demand) -->
+  <div id="print-book" class="print-book" aria-hidden="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
