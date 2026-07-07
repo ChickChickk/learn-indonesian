@@ -21,9 +21,14 @@
   // ---------- state ----------
   var state = loadState();
 
+  function preferredTheme() {
+    try {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    } catch (e) { return "light"; }
+  }
   function loadState() {
     var srs = null, fav = {}, weak = {}, activity = { streak: 0, todayCount: 0, lastDate: "", dailyGoal: 10 };
-    var view = "home", chapter = 0, theme = "light";
+    var view = "home", chapter = 0, theme = preferredTheme();
     try {
       srs = JSON.parse(localStorage.getItem("indo300_srs") || "null");
       fav = JSON.parse(localStorage.getItem("indo300_fav") || "{}") || {};
@@ -32,7 +37,7 @@
       for (var k in a) activity[k] = a[k];
       view = localStorage.getItem("indo300_view") || "home";
       chapter = parseInt(localStorage.getItem("indo300_chapter") || "0", 10) || 0;
-      theme = localStorage.getItem("indo300_theme") || "light";
+      theme = localStorage.getItem("indo300_theme") || theme;
     } catch (e) {}
     if (!srs) srs = {};
     if (NAV.map(function (n) { return n[0]; }).indexOf(view) < 0) view = "home";
@@ -514,8 +519,8 @@
       }).join("") + "</div></div>";
   }
   function soundTable(title, rows) {
-    return '<table class="ref"><caption>' + esc(title) + '</caption><thead><tr><th>Root begins with</th><th>Becomes</th><th>Example</th></tr></thead><tbody>' +
-      rows.map(function (r) { return "<tr><td>" + esc(r.begins) + '</td><td class="form">' + esc(r.form) + '</td><td class="ex">' + esc(r.ex) + "</td></tr>"; }).join("") + "</tbody></table>";
+    return '<div class="table-scroll"><table class="ref"><caption>' + esc(title) + '</caption><thead><tr><th>Root begins with</th><th>Becomes</th><th>Example</th></tr></thead><tbody>' +
+      rows.map(function (r) { return "<tr><td>" + esc(r.begins) + '</td><td class="form">' + esc(r.form) + '</td><td class="ex">' + esc(r.ex) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }
   var BASIC_AFFIX_IDS = ["me", "ber", "pe", "an"];
   var GRAMMAR_TABS = [["affixes", "Affixes"], ["time", "Time & Aspect"], ["order", "Sentence Order"], ["neg", "Negation & Questions"]];
@@ -541,14 +546,14 @@
       '<p class="grammar-intro">These two prefixes shift their spelling to match the first sound of the root — it simply makes them easier to say.</p>' +
       '<div class="table-wrap">' + soundTable("The me- prefix", SOUND.me) + soundTable("The pe- prefix", SOUND.pe) + "</div>" +
       '<div class="rule"><h2>Cheat sheet</h2><div class="line"></div></div>' +
-      '<table class="ref cheat"><thead><tr><th>Affix</th><th>Pattern</th><th>Meaning</th></tr></thead><tbody>' +
+      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Affix</th><th>Pattern</th><th>Meaning</th></tr></thead><tbody>' +
       SUMMARY.map(function (s) { return '<tr><td class="affix">' + esc(s.affix) + '</td><td class="formula">' + esc(s.formula) + "</td><td>" + esc(s.fn) + "</td></tr>"; }).join("") +
-      "</tbody></table>";
+      "</tbody></table></div>";
   }
 
   function wordTable(title, rows) {
-    return '<table class="ref"><caption>' + esc(title) + '</caption><thead><tr><th>Indonesian</th><th>Meaning</th></tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr><td class="form">' + esc(r.id) + "</td><td>" + esc(r.en) + "</td></tr>"; }).join("") + "</tbody></table>";
+    return '<div class="table-scroll"><table class="ref"><caption>' + esc(title) + '</caption><thead><tr><th>Indonesian</th><th>Meaning</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td class="form">' + esc(r.id) + "</td><td>" + esc(r.en) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }
 
   function markerCard(m) {
@@ -584,13 +589,13 @@
       compareList(TIME_COMPARE) +
       '<div class="rule"><h2>One verb, many situations</h2><div class="line"></div></div>' +
       '<p class="grammar-intro" style="margin-bottom:14px">The verb <em>makan</em> never changes — only the words around it do.</p>' +
-      '<table class="ref cheat"><thead><tr><th>Indonesian</th><th>Meaning</th><th>Shows</th></tr></thead><tbody>' +
+      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Indonesian</th><th>Meaning</th><th>Shows</th></tr></thead><tbody>' +
       ONE_VERB_TABLE.map(function (r) { return '<tr><td class="ex">' + esc(r.id) + "</td><td>" + esc(r.en) + "</td><td>" + esc(r.note) + "</td></tr>"; }).join("") +
-      "</tbody></table>" +
+      "</tbody></table></div>" +
       '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
-      '<table class="ref cheat"><thead><tr><th>Meaning</th><th>Formula</th><th>Example</th></tr></thead><tbody>' +
+      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Meaning</th><th>Formula</th><th>Example</th></tr></thead><tbody>' +
       TIME_QUICK_REF.map(function (r) { return "<tr><td>" + esc(r.meaning) + '</td><td class="formula">' + esc(r.formula) + '</td><td class="ex">' + esc(r.example) + "</td></tr>"; }).join("") +
-      "</tbody></table>" +
+      "</tbody></table></div>" +
       '<div class="rule"><h2>Common beginner mistakes</h2><div class="line"></div></div>' +
       '<div class="mistakes">' + TIME_MISTAKES.map(function (m) {
         return '<div class="mistake"><div class="mistake-title">' + esc(m.title) + "</div>" +
@@ -730,14 +735,25 @@
     gtab: function (arg) { state.ui.grammarTab = arg; render(); },
     clearSearch: function () { state.search = ""; var s = document.getElementById("search"); if (s) s.value = ""; render(); },
     print: function () { try { window.print(); } catch (e) {} },
-    reset: function () { resetProgress(); }
+    reset: function () { resetProgress(); },
+    menu: function () { var nav = document.getElementById("nav"); if (nav) nav.classList.toggle("open"); }
   };
+
+  function closeMobileNav() {
+    var nav = document.getElementById("nav");
+    if (nav) nav.classList.remove("open");
+  }
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-act]");
-    if (!t) return;
+    if (!t) {
+      var nav = document.getElementById("nav");
+      if (nav && nav.classList.contains("open") && !e.target.closest("#menu-btn")) closeMobileNav();
+      return;
+    }
     var act = t.getAttribute("data-act");
     if (act === "speak") { e.stopPropagation(); speak(t.getAttribute("data-say")); return; }
+    if (t.closest("#nav") && act !== "menu") closeMobileNav();
     if (ACTIONS[act]) { e.preventDefault(); ACTIONS[act](t.getAttribute("data-arg")); }
   });
   document.addEventListener("change", function (e) {

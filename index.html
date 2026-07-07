@@ -2,6 +2,15 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("indo300_theme");
+        if (!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>300 Indonesian Words &amp; Expressions</title>
   <meta name="description" content="A friendly pocket guide to 300 Indonesian words — with audio, flashcards, quizzes and a grammar primer.">
@@ -13,6 +22,9 @@
 <body>
   <header class="site-header">
     <div class="bar">
+      <button class="icon-btn menu-btn" id="menu-btn" title="Menu" data-act="menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
       <button class="brand" data-act="home">
         <span class="brand-num">300</span>
         <span class="brand-name">Indonesian Words</span>
