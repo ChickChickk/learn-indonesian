@@ -55,7 +55,7 @@
       srs: srs, fav: fav, weak: weak, activity: activity,
       flashScope: "all", flashOrder: [], flashIdx: 0, flashFlipped: false,
       quizScope: "all", quizMode: "mc", quiz: null,
-      ui: { openAffix: {}, family: FAMILIES[0].root, grammarTab: "affixes" }
+      ui: { openAffix: {}, family: FAMILIES[0].root, grammarTab: "order" }
     };
   }
   function save() {
@@ -541,7 +541,7 @@
       rows.map(function (r) { return "<tr><td>" + esc(r.begins) + '</td><td class="form">' + esc(r.form) + '</td><td class="ex">' + esc(r.ex) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }
   var BASIC_AFFIX_IDS = ["me", "ber", "pe", "an"];
-  var GRAMMAR_TABS = [["affixes", "Affixes"], ["numbers", "Numbers"], ["time", "Time & Aspect"], ["order", "Sentence Order"], ["neg", "Negation & Questions"], ["repeat", "Repetition"]];
+  var GRAMMAR_TABS = [["order", "Sentence Order"], ["numbers", "Numbers"], ["time", "Time & Aspect"], ["neg", "Negation & Questions"], ["repeat", "Repetition"], ["affixes", "Affixes"]];
 
   function exLine(s) {
     return '<div class="ex-line">' + speakBtn(s.id, 30) + '<span class="id">“' + esc(s.id) + '”</span><span class="en">' + esc(s.en) + "</span></div>";
@@ -551,6 +551,10 @@
     var basic = AFFIXES.filter(function (a) { return BASIC_AFFIX_IDS.indexOf(a.id) !== -1; });
     var advanced = AFFIXES.filter(function (a) { return BASIC_AFFIX_IDS.indexOf(a.id) === -1; });
     return '<p class="grammar-intro">Indonesian builds a huge vocabulary from small root words plus a handful of prefixes and suffixes. Learn these eight patterns and you can often guess a word you have never seen before. Tap a card to open it, and tap ▶ to hear the examples.</p>' +
+      '<div class="rule"><h2>Cheat sheet</h2><div class="line"></div></div>' +
+      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Affix</th><th>Pattern</th><th>Meaning</th></tr></thead><tbody>' +
+      SUMMARY.map(function (s) { return '<tr><td class="affix">' + esc(s.affix) + '</td><td class="formula">' + esc(s.formula) + "</td><td>" + esc(s.fn) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>" +
       '<div class="rule"><h2>Basic affixes</h2><div class="line"></div></div>' +
       '<p class="grammar-intro" style="margin-bottom:14px">Start here — these four cover most everyday sentences.</p>' +
       '<div class="affix-list">' + basic.map(affixCard).join("") + '</div>' +
@@ -562,11 +566,7 @@
       familyTool() +
       '<div class="rule"><h2>Why me- and pe- change spelling</h2><div class="line"></div></div>' +
       '<p class="grammar-intro">These two prefixes shift their spelling to match the first sound of the root — it simply makes them easier to say.</p>' +
-      '<div class="table-wrap">' + soundTable("The me- prefix", SOUND.me) + soundTable("The pe- prefix", SOUND.pe) + "</div>" +
-      '<div class="rule"><h2>Cheat sheet</h2><div class="line"></div></div>' +
-      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Affix</th><th>Pattern</th><th>Meaning</th></tr></thead><tbody>' +
-      SUMMARY.map(function (s) { return '<tr><td class="affix">' + esc(s.affix) + '</td><td class="formula">' + esc(s.formula) + "</td><td>" + esc(s.fn) + "</td></tr>"; }).join("") +
-      "</tbody></table></div>";
+      '<div class="table-wrap">' + soundTable("The me- prefix", SOUND.me) + soundTable("The pe- prefix", SOUND.pe) + "</div>";
   }
 
   function wordTable(title, rows) {
@@ -604,6 +604,10 @@
 
   function timeTab() {
     return '<p class="grammar-intro">Indonesian verbs usually do not change for tense — the verb <em>makan</em> (eat) stays <em>makan</em> whether you ate yesterday, are eating now, or will eat tomorrow. Instead, time words say <em>when</em>, and action markers say <em>what stage</em> the action is in.</p>' +
+      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
+      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Meaning</th><th>Formula</th><th>Example</th></tr></thead><tbody>' +
+      TIME_QUICK_REF.map(function (r) { return "<tr><td>" + esc(r.meaning) + '</td><td class="formula">' + esc(r.formula) + '</td><td class="ex">' + esc(r.example) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>" +
       '<div class="rule"><h2>Time words</h2><div class="line"></div></div>' +
       '<p class="grammar-intro" style="margin-bottom:14px">These say when something happens — past, present, or future.</p>' +
       '<div class="table-wrap">' + wordTable("Past", TIME_WORDS.past) + wordTable("Present", TIME_WORDS.present) + wordTable("Future", TIME_WORDS.future) + "</div>" +
@@ -616,10 +620,6 @@
       '<p class="grammar-intro" style="margin-bottom:14px">The verb <em>makan</em> never changes — only the words around it do.</p>' +
       '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Indonesian</th><th>Meaning</th><th>Shows</th></tr></thead><tbody>' +
       ONE_VERB_TABLE.map(function (r) { return '<tr><td class="ex">' + esc(r.id) + "</td><td>" + esc(r.en) + "</td><td>" + esc(r.note) + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" +
-      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
-      '<div class="table-scroll"><table class="ref cheat"><thead><tr><th>Meaning</th><th>Formula</th><th>Example</th></tr></thead><tbody>' +
-      TIME_QUICK_REF.map(function (r) { return "<tr><td>" + esc(r.meaning) + '</td><td class="formula">' + esc(r.formula) + '</td><td class="ex">' + esc(r.example) + "</td></tr>"; }).join("") +
       "</tbody></table></div>" +
       '<div class="rule"><h2>Common beginner mistakes</h2><div class="line"></div></div>' +
       '<div class="mistakes">' + TIME_MISTAKES.map(function (m) {
@@ -668,6 +668,8 @@
 
   function repetitionTab() {
     return '<p class="grammar-intro">Indonesian often repeats a word to add a new meaning — the repeated form does not always mean “more than one.” It can show a plural, a casual activity, a repeated action, the way an action is done, distribution, frequency, or a fixed expression. The rule to remember: repeat a word only when the repetition adds one of these specific meanings.</p>' +
+      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
+      refRows("Formula summary", ["Meaning", "Formula", "Example"], REPETITION_QUICK_REF.map(function (r) { return [r.meaning, r.formula, r.example]; }), true) +
       '<div class="rule"><h2>Which pattern do you need?</h2><div class="line"></div></div>' +
       '<p class="grammar-intro" style="margin-bottom:14px">Ask yourself what meaning you want, then repeat that word.</p>' +
       '<div class="mistakes">' + REPETITION_GUIDE.map(function (g) {
@@ -683,8 +685,6 @@
       '<div class="rule"><h2>Informal writing</h2><div class="line"></div></div>' +
       '<p class="grammar-intro" style="margin-bottom:14px">In casual text messages, Indonesians often write the number 2 instead of repeating the word. This is common in chats, but should not be used in formal writing.</p>' +
       refRows("Shorthand", ["Full form", "Informal shorthand"], REPETITION_INFORMAL.map(function (r) { return [r.full, r.short]; })) +
-      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
-      refRows("Formula summary", ["Meaning", "Formula", "Example"], REPETITION_QUICK_REF.map(function (r) { return [r.meaning, r.formula, r.example]; }), true) +
       '<div class="rule"><h2>Common beginner mistakes</h2><div class="line"></div></div>' +
       '<div class="mistakes">' + REPETITION_MISTAKES.map(function (m) {
         return '<div class="mistake"><div class="mistake-title">' + esc(m.title) + "</div>" +
@@ -696,6 +696,8 @@
 
   function numbersTab() {
     return '<p class="grammar-intro">Indonesian numbers are refreshingly logical. Once you know 0 to 10, you build almost any number by stacking a few simple blocks — belas, puluh, ratus, ribu, juta. The same numbers also handle prices, ages, dates, and clock time, so a little practice here goes a long way.</p>' +
+      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
+      refRows("Formula summary", ["Meaning", "Formula", "Example"], NUMBER_QUICK_REF.map(function (r) { return [r.meaning, r.formula, r.example]; }), true) +
       '<div class="rule"><h2>Basic numbers: 0–10</h2><div class="line"></div></div>' +
       refRows("0–10", ["Number", "Indonesian", "Pronunciation"], NUMBER_BASICS.map(function (b) { return [b.n, b.id, b.pron]; })) +
       '<div class="use" style="border-top:none;padding-top:14px">' + NUMBER_BASIC_EXAMPLES.map(exLine).join("") + "</div>" +
@@ -746,9 +748,6 @@
       '<p class="grammar-intro" style="margin-bottom:14px">Watch how dua puluh lima (25) stays exactly the same — only the noun around it changes what is being counted.</p>' +
       refRows("dua puluh lima in context", ["Indonesian", "Meaning", "Context"], ONE_NUMBER_TABLE.map(function (r) { return [r.id, r.en, r.note]; }), true) +
 
-      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
-      refRows("Formula summary", ["Meaning", "Formula", "Example"], NUMBER_QUICK_REF.map(function (r) { return [r.meaning, r.formula, r.example]; }), true) +
-
       '<div class="rule"><h2>Common beginner mistakes</h2><div class="line"></div></div>' +
       '<div class="mistakes">' + NUMBER_MISTAKES.map(function (m) {
         return '<div class="mistake"><div class="mistake-title">' + esc(m.title) + "</div>" +
@@ -759,7 +758,7 @@
   }
 
   function grammarView() {
-    var tab = state.ui.grammarTab || "affixes";
+    var tab = state.ui.grammarTab || "order";
     var tabsHtml = '<div class="family-tabs grammar-tabs">' + GRAMMAR_TABS.map(function (t) {
       return '<button class="' + (tab === t[0] ? "active" : "") + '" data-act="gtab" data-arg="' + t[0] + '">' + t[1] + "</button>";
     }).join("") + "</div>";
