@@ -466,6 +466,41 @@ const REPETITION_MISTAKES = [
   {title:'Using a casual repeated verb for a routine or formal action',wrong:'Saya makan-makan sendirian di kantor.',right:'Saya makan di kantor.',note:'makan-makan sounds social and relaxed — use the plain verb for an ordinary or formal action.'}
 ];
 
+const FACTS = [
+  'Bahasa Indonesia is based on Malay and was chosen as the unifying national language in 1928, even though it was the native tongue of only a small fraction of the population at the time.',
+  'Indonesian verbs never change for tense — makan alone can mean "eat," "ate," or "will eat," depending on context.',
+  'Over 700 living languages are spoken across the Indonesian archipelago — more than almost any other country on Earth.',
+  'Javanese, not Indonesian, is the most widely spoken native language in Indonesia, with more than 80 million first-language speakers.',
+  'Nearly every letter in Indonesian is pronounced exactly as written — there are very few silent letters or irregular spellings to memorize.',
+  'The word orang means "person" — orangutan literally translates to "person of the forest."',
+  'Doubling a word is one of Indonesian\'s favorite grammar tricks: mata means "eye," but mata-mata means "spy," not "eyes."',
+  'Many Indonesian tech words are homegrown rather than borrowed — tetikus, the word for "mouse," literally means "little rat."',
+  'Gado-gado, a beloved mixed vegetable salad, literally means "mix-mix" — food names use reduplication too.',
+  'Indonesian pronouns encode closeness, not just person — aku, saya, and gue all mean "I," but signal very different levels of formality.',
+  'Jakarta has had four names across its history: Sunda Kelapa, Jayakarta, Batavia, and finally Jakarta.',
+  'Indonesia spans three time zones across more than 17,000 islands.',
+  '"Jam karet," literally "rubber time," is a well-known cultural idea — schedules are flexible and stretch to fit the moment.',
+  'Indonesian and Malay are mutually intelligible, a legacy of their shared roots in classical Malay.',
+  'Indonesian has no articles — there is no separate word for "a" or "the."',
+  '"Bhinneka Tunggal Ika," Indonesia\'s national motto, means "Unity in Diversity" and is written in Old Javanese, not modern Indonesian.',
+  'Addressing a stranger with a kinship word — kakak, ibu, bapak — instead of their name is a common, warm habit in everyday Indonesian.',
+  'Indonesian absorbed many loanwords from Dutch during the colonial era — kantor ("office") comes from the Dutch kantoor.',
+  'Sanskrit left a deep mark on Indonesian vocabulary — bahasa ("language") and nama ("name") both trace back to Sanskrit roots.',
+  'Arabic shaped everyday Indonesian too — kabar ("news"), as in the greeting apa kabar, comes from Arabic.',
+  'English loanwords are everywhere in casual, modern Indonesian, especially at work — deadline and email are used exactly as spelled.',
+  'Indonesian has no grammatical gender — dia means "he" or "she," with nothing in the word itself to tell you which.',
+  'Bargaining politely at a traditional market, or pasar, is expected, not rude — it is simply how prices are set.',
+  'Hari Sumpah Pemuda, Indonesia\'s Youth Pledge Day, commemorates young activists in 1928 who pledged one homeland, one people, one language.',
+  'Many Indonesians grow up genuinely multilingual, switching between a regional language at home and Indonesian at school.',
+  'Gotong royong, meaning communal mutual aid, is often described as one of Indonesia\'s defining cultural values.',
+  'Indonesian has no single word that distinguishes cousins by side of the family — sepupu covers all of them.',
+  'The classifier orang is used when counting people — dua orang means "two people," not just "two."',
+  'Selamat, used to open greetings like selamat pagi, literally means "safe" — every greeting doubles as a small blessing.',
+  'Indonesian was deliberately kept simple in its early standardization so it could be learned quickly across hundreds of language communities.',
+  'The suffix -nya can mean "his," "her," "its," "the," or turn a verb into a noun, depending entirely on context.',
+  'Indonesia is home to more than 1,300 recognized ethnic groups, each with its own traditions layered under one national language.'
+];
+
 window.DATA = { CATEGORIES, WORDS, AFFIXES, FAMILIES, SOUND, SUMMARY, TIME_WORDS, MARKERS, TIME_COMPARE, ONE_VERB_TABLE, TIME_QUICK_REF, TIME_MISTAKES, SENTENCE_ORDER, NEGATION, QUESTIONS,
   NUMBER_BASICS, NUMBER_BASIC_EXAMPLES, NUMBER_BUILDING, NUMBER_CLASSIFIERS, NUMBER_ASKING, NUMBER_PRICES, NUMBER_TIME, NUMBER_DATES, NUMBER_ORDINALS, NUMBER_DURATION, NUMBER_OTHER_FORMS, ONE_NUMBER_TABLE, NUMBER_QUICK_REF, NUMBER_MISTAKES,
-  REPETITION, REPETITION_GUIDE, REPETITION_COMPARE, REPETITION_INFORMAL, REPETITION_QUICK_REF, REPETITION_MISTAKES };
+  REPETITION, REPETITION_GUIDE, REPETITION_COMPARE, REPETITION_INFORMAL, REPETITION_QUICK_REF, REPETITION_MISTAKES, FACTS };

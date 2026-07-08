@@ -16,6 +16,7 @@
       NUMBER_QUICK_REF = D.NUMBER_QUICK_REF, NUMBER_MISTAKES = D.NUMBER_MISTAKES;
   var REPETITION = D.REPETITION, REPETITION_GUIDE = D.REPETITION_GUIDE, REPETITION_COMPARE = D.REPETITION_COMPARE, REPETITION_INFORMAL = D.REPETITION_INFORMAL,
       REPETITION_QUICK_REF = D.REPETITION_QUICK_REF, REPETITION_MISTAKES = D.REPETITION_MISTAKES;
+  var FACTS = D.FACTS;
 
   var THEMES = ["light", "sepia", "dark"];
   var INT = [0, 0, 1, 3, 7, 21]; // Leitner box → days until due
@@ -283,6 +284,8 @@
     // word of the day
     var t = todayStr(), h = 0; for (var k = 0; k < t.length; k++) h = (h * 31 + t.charCodeAt(k)) >>> 0;
     var w = WORDS[h % WORDS.length];
+    var tf = t + "|fact", hf = 0; for (var kf = 0; kf < tf.length; kf++) hf = (hf * 31 + tf.charCodeAt(kf)) >>> 0;
+    var fact = FACTS[hf % FACTS.length];
     var goalBtns = [5, 10, 20].map(function (n) {
       return '<button class="' + (act.dailyGoal === n ? "active" : "") + '" data-act="goal" data-arg="' + n + '">' + n + "</button>";
     }).join("");
@@ -296,6 +299,7 @@
         '<button class="btn btn-ghost" data-act="startFlashAll">Shuffle flashcards</button>' +
         '<button class="btn btn-link" data-act="print">Print / Save PDF</button>' +
       '</div>' +
+      '<div class="didyouknow"><span class="tag">Fun fact</span><p>' + esc(fact) + '</p></div>' +
       '<div class="today">' +
         // WOTD
         '<div class="panel"><div class="kicker"><span>Word of the day</span><div class="panel-actions">' + speakBtn(w.standard, 30) + favBtn(w.num, 30) + '</div></div>' +
