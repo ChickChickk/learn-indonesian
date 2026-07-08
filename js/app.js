@@ -9,6 +9,11 @@
   var TIME_WORDS = D.TIME_WORDS, MARKERS = D.MARKERS, TIME_COMPARE = D.TIME_COMPARE,
       ONE_VERB_TABLE = D.ONE_VERB_TABLE, TIME_QUICK_REF = D.TIME_QUICK_REF, TIME_MISTAKES = D.TIME_MISTAKES,
       SENTENCE_ORDER = D.SENTENCE_ORDER, NEGATION = D.NEGATION, QUESTIONS = D.QUESTIONS;
+  var NUMBER_BASICS = D.NUMBER_BASICS, NUMBER_BASIC_EXAMPLES = D.NUMBER_BASIC_EXAMPLES, NUMBER_BUILDING = D.NUMBER_BUILDING,
+      NUMBER_CLASSIFIERS = D.NUMBER_CLASSIFIERS, NUMBER_ASKING = D.NUMBER_ASKING, NUMBER_PRICES = D.NUMBER_PRICES,
+      NUMBER_TIME = D.NUMBER_TIME, NUMBER_DATES = D.NUMBER_DATES, NUMBER_ORDINALS = D.NUMBER_ORDINALS,
+      NUMBER_DURATION = D.NUMBER_DURATION, NUMBER_OTHER_FORMS = D.NUMBER_OTHER_FORMS, ONE_NUMBER_TABLE = D.ONE_NUMBER_TABLE,
+      NUMBER_QUICK_REF = D.NUMBER_QUICK_REF, NUMBER_MISTAKES = D.NUMBER_MISTAKES;
 
   var THEMES = ["light", "sepia", "dark"];
   var INT = [0, 0, 1, 3, 7, 21]; // Leitner box → days until due
@@ -229,7 +234,7 @@
   }
 
   function encouragement(pct) {
-    if (pct >= 100) return "Luar biasa! (Amazing!) You have mastered all 300. You are ready for Indonesia.";
+    if (pct >= 100) return "Luar biasa! (Amazing!) You have mastered all " + TOTAL + ". You are ready for Indonesia.";
     if (pct >= 75) return "So close! The finish line is right there — keep going!";
     if (pct >= 50) return "More than halfway. Keren! (Cool!) You are doing brilliantly.";
     if (pct >= 25) return "Great momentum — a quarter of the way and climbing!";
@@ -282,7 +287,7 @@
 
     return '<section>' +
       '<div class="hero"><div class="kicker">Selamat datang · Welcome</div>' +
-      '<h1>300 Indonesian<br>Words &amp; Expressions</h1>' +
+      '<h1>600 Indonesian<br>Words &amp; Expressions</h1>' +
       '<p>A friendly pocket guide for travelers and curious beginners — with tap-to-hear pronunciation, smart flashcards, a grammar primer, and real example sentences.</p></div>' +
       '<div class="row center" style="margin:28px 0 8px">' +
         '<button class="btn btn-primary" data-act="startCh1">Start with Chapter 1</button>' +
@@ -307,7 +312,7 @@
           '<div style="font-size:14px;color:var(--muted)">' + (due === 1 ? "word ready to review" : "words ready to review") + '</div></div>' +
           '<button class="btn ' + (due > 0 ? "btn-primary" : "btn-ghost") + '" style="padding:11px 16px;font-size:14px" data-act="startReview">' + (due > 0 ? "Start review" : "Learn new words") + '</button></div>' +
       '</div>' +
-      '<div class="rule"><h2>Contents</h2><div class="line"></div><span class="count">15 chapters · 300 words</span></div>' +
+      '<div class="rule"><h2>Contents</h2><div class="line"></div><span class="count">' + CATEGORIES.length + ' chapters · ' + TOTAL + ' words</span></div>' +
       '<div class="grid-ch">' + chs.map(function (c) {
         return '<button class="ch-card" data-act="chapter" data-arg="' + c.i + '">' +
           '<div class="top"><span class="num mono">CH ' + c.num + '</span><span class="mono" style="font-size:11px;color:var(--muted2)">' + c.range + '</span></div>' +
@@ -316,9 +321,15 @@
       }).join("") + '</div></section>';
   }
 
+  function chapterOptions(sel) {
+    return CATEGORIES.map(function (c, i) {
+      return '<option value="' + i + '"' + (sel === i ? " selected" : "") + ">" + (i + 1) + ". " + esc(c.title) + "</option>";
+    }).join("");
+  }
+
   function scopeOptions(sel) {
     var opts = [
-      { v: "all", l: "All 300 words" },
+      { v: "all", l: "All " + TOTAL + " words" },
       { v: "due", l: "Due for review (" + dueCount() + ")" },
       { v: "weak", l: "Weak words (" + weakCount() + ")" },
       { v: "star", l: "Starred (" + favCount() + ")" }
@@ -333,7 +344,8 @@
     return '<section><div class="page-head"><div>' +
       '<div class="sub">Chapter ' + (state.chapter + 1) + " of " + CATEGORIES.length + " · words " + c.start + "–" + c.end + '</div>' +
       '<h1>' + esc(c.title) + '</h1></div>' +
-      '<div class="row"><button class="btn btn-ghost btn-sm" data-act="flashChapter">Flashcards</button>' +
+      '<div class="row"><select class="select" id="chapter-select">' + chapterOptions(state.chapter) + '</select>' +
+      '<button class="btn btn-ghost btn-sm" data-act="flashChapter">Flashcards</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="quizChapter">Quiz this chapter</button></div></div>' +
       '<div class="didyouknow"><span class="tag">Did you know</span><p>' + esc(c.note) + '</p></div>' +
       '<div class="grid-words">' + words.map(function (w) { return wordCard(w, false); }).join("") + '</div>' +
@@ -359,7 +371,7 @@
       if (state.flashScope === "due") { et = "All caught up!"; em = "No words are due for review right now. Learn some new ones or come back later."; }
       else if (state.flashScope === "weak") { et = "No weak words"; em = "You have no tricky words flagged. Take a quiz and any you miss will land here."; }
       else if (state.flashScope === "star") { et = "No favorites yet"; em = "Tap the star on any word to save it here for focused practice."; }
-      return "<section>" + head + '<div class="state-box"><div class="h">' + esc(et) + '</div><p>' + esc(em) + '</p><button class="btn btn-primary" data-act="startFlashAll">Shuffle all 300</button></div></section>';
+      return "<section>" + head + '<div class="state-box"><div class="h">' + esc(et) + '</div><p>' + esc(em) + '</p><button class="btn btn-primary" data-act="startFlashAll">Shuffle all ' + TOTAL + '</button></div></section>';
     }
     if (state.flashIdx >= len) {
       return "<section>" + head + '<div class="state-box"><div class="h">Deck complete!</div><p>Bagus sekali! Come back later and spaced repetition will resurface the tricky ones.</p>' +
@@ -397,7 +409,7 @@
       if (state.quizScope === "weak") em = "No weak words to review — nice!";
       else if (state.quizScope === "star") em = "Star some words first, then quiz them here.";
       else if (state.quizScope === "due") em = "Nothing is due for review right now.";
-      return "<section>" + head + seg + '<div class="state-box"><div class="h">Nothing to quiz here yet</div><p>' + esc(em) + '</p><button class="btn btn-primary" data-act="startQuizAll">Quiz all 300</button></div></section>';
+      return "<section>" + head + seg + '<div class="state-box"><div class="h">Nothing to quiz here yet</div><p>' + esc(em) + '</p><button class="btn btn-primary" data-act="startQuizAll">Quiz all ' + TOTAL + '</button></div></section>';
     }
     if (q.idx >= q.questions.length) {
       var t = q.questions.length, pct = t ? Math.round(q.score / t * 100) : 0;
@@ -523,7 +535,7 @@
       rows.map(function (r) { return "<tr><td>" + esc(r.begins) + '</td><td class="form">' + esc(r.form) + '</td><td class="ex">' + esc(r.ex) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }
   var BASIC_AFFIX_IDS = ["me", "ber", "pe", "an"];
-  var GRAMMAR_TABS = [["affixes", "Affixes"], ["time", "Time & Aspect"], ["order", "Sentence Order"], ["neg", "Negation & Questions"]];
+  var GRAMMAR_TABS = [["affixes", "Affixes"], ["numbers", "Numbers"], ["time", "Time & Aspect"], ["order", "Sentence Order"], ["neg", "Negation & Questions"]];
 
   function exLine(s) {
     return '<div class="ex-line">' + speakBtn(s.id, 30) + '<span class="id">“' + esc(s.id) + '”</span><span class="en">' + esc(s.en) + "</span></div>";
@@ -554,6 +566,13 @@
   function wordTable(title, rows) {
     return '<div class="table-scroll"><table class="ref"><caption>' + esc(title) + '</caption><thead><tr><th>Indonesian</th><th>Meaning</th></tr></thead><tbody>' +
       rows.map(function (r) { return '<tr><td class="form">' + esc(r.id) + "</td><td>" + esc(r.en) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function refRows(title, headers, rows, cheat) {
+    return '<div class="table-scroll"><table class="ref' + (cheat ? " cheat" : "") + '"><caption>' + esc(title) + '</caption><thead><tr>' +
+      headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + '</tr></thead><tbody>' +
+      rows.map(function (r) {
+        return "<tr>" + r.map(function (c, i) { return '<td class="' + (i === 0 ? "form" : "") + '">' + esc(c) + "</td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>";
   }
 
   function markerCard(m) {
@@ -641,12 +660,76 @@
       '<p class="grammar-intro" style="margin-top:16px">' + esc(QUESTIONS.note) + "</p>";
   }
 
+  function numbersTab() {
+    return '<p class="grammar-intro">Indonesian numbers are refreshingly logical. Once you know 0 to 10, you build almost any number by stacking a few simple blocks — belas, puluh, ratus, ribu, juta. The same numbers also handle prices, ages, dates, and clock time, so a little practice here goes a long way.</p>' +
+      '<div class="rule"><h2>Basic numbers: 0–10</h2><div class="line"></div></div>' +
+      refRows("0–10", ["Number", "Indonesian", "Pronunciation"], NUMBER_BASICS.map(function (b) { return [b.n, b.id, b.pron]; })) +
+      '<div class="use" style="border-top:none;padding-top:14px">' + NUMBER_BASIC_EXAMPLES.map(exLine).join("") + "</div>" +
+
+      '<div class="rule"><h2>Building bigger numbers</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Each block below adds one layer. Tap a card to see how it works.</p>' +
+      '<div class="affix-list">' + NUMBER_BUILDING.map(affixCard).join("") + "</div>" +
+
+      '<div class="rule"><h2>Numbers with nouns</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">A number usually comes right before the noun, and the noun itself never changes for plural — the number already says there is more than one. Some nouns also use a small counting word (a classifier) in between.</p>' +
+      refRows("Common classifiers", ["Classifier", "Used for", "Example"], NUMBER_CLASSIFIERS.map(function (c) { return [c.classifier, c.use, c.example]; })) +
+      '<p class="grammar-intro" style="margin-top:14px">In casual speech the classifier is often dropped once the meaning is clear — “Saya beli dua apel” (I bought two apples) is perfectly natural.</p>' +
+
+      '<div class="rule"><h2>Asking “how many” and “how much”</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">berapa asks for a number — a quantity, a price, a time, an age.</p>' +
+      '<div class="use" style="border-top:none;padding-top:0">' + NUMBER_ASKING.map(exLine).join("") + "</div>" +
+
+      '<div class="rule"><h2>Prices</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Because the rupiah has large denominations, everyday prices usually land in the thousands (ribu).</p>' +
+      refRows("Price examples", ["Price", "Indonesian"], NUMBER_PRICES.table.map(function (p) { return [p.price, p.id]; })) +
+      '<div class="use" style="border-top:none;padding-top:14px">' + NUMBER_PRICES.dialogue.map(function (d) { return exLine({ id: d.spk + ": " + d.id, en: d.en }); }).join("") + "</div>" +
+
+      '<div class="rule"><h2>Telling time</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Clock time is just numbers plus a few small connector words. Tap a card to open it.</p>' +
+      '<div class="affix-list">' + NUMBER_TIME.map(markerCard).join("") + "</div>" +
+
+      '<div class="rule"><h2>Dates, months, and years</h2><div class="line"></div></div>' +
+      wordTable("Months", NUMBER_DATES.months) +
+      '<div class="formula" style="margin:14px 0">' + esc(NUMBER_DATES.formula) + "</div>" +
+      '<div class="use" style="border-top:none;padding-top:0">' + NUMBER_DATES.examples.map(exLine).join("") + NUMBER_DATES.yearExamples.map(exLine).join("") + "</div>" +
+      '<p class="grammar-intro" style="margin-top:14px">' + esc(NUMBER_DATES.note) + "</p>" +
+
+      '<div class="rule"><h2>Ordinal numbers</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Ordinals (first, second, third…) usually add ke- to the front of the number.</p>' +
+      refRows("Ordinals", ["English", "Indonesian"], NUMBER_ORDINALS.table.map(function (o) { return [o.en, o.id]; })) +
+      '<div class="use" style="border-top:none;padding-top:14px">' + NUMBER_ORDINALS.examples.map(exLine).join("") + "</div>" +
+      '<p class="grammar-intro" style="margin-top:14px">' + esc(NUMBER_ORDINALS.note) + "</p>" +
+
+      '<div class="rule"><h2>Duration, ago, and from now</h2><div class="line"></div></div>' +
+      '<div class="formula" style="margin-bottom:14px">' + esc(NUMBER_DURATION.formula) + "</div>" +
+      '<div class="use" style="border-top:none;padding-top:0">' + NUMBER_DURATION.examples.map(exLine).join("") + "</div>" +
+      compareList(NUMBER_DURATION.agoLagi) +
+
+      '<div class="rule"><h2>Other number forms</h2><div class="line"></div></div>' +
+      refRows("Halves, quarters, decimals, percent", ["Form", "Example", "Meaning"], NUMBER_OTHER_FORMS.map(function (f) { return [f.form, f.id, f.en]; })) +
+
+      '<div class="rule"><h2>One number, many situations</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Watch how dua puluh lima (25) stays exactly the same — only the noun around it changes what is being counted.</p>' +
+      refRows("dua puluh lima in context", ["Indonesian", "Meaning", "Context"], ONE_NUMBER_TABLE.map(function (r) { return [r.id, r.en, r.note]; }), true) +
+
+      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
+      refRows("Formula summary", ["Meaning", "Formula", "Example"], NUMBER_QUICK_REF.map(function (r) { return [r.meaning, r.formula, r.example]; }), true) +
+
+      '<div class="rule"><h2>Common beginner mistakes</h2><div class="line"></div></div>' +
+      '<div class="mistakes">' + NUMBER_MISTAKES.map(function (m) {
+        return '<div class="mistake"><div class="mistake-title">' + esc(m.title) + "</div>" +
+          '<div class="wrong">✗ ' + esc(m.wrong) + "</div>" +
+          '<div class="right">✓ ' + esc(m.right) + "</div>" +
+          "<p>" + esc(m.note) + "</p></div>";
+      }).join("") + "</div>";
+  }
+
   function grammarView() {
     var tab = state.ui.grammarTab || "affixes";
     var tabsHtml = '<div class="family-tabs grammar-tabs">' + GRAMMAR_TABS.map(function (t) {
       return '<button class="' + (tab === t[0] ? "active" : "") + '" data-act="gtab" data-arg="' + t[0] + '">' + t[1] + "</button>";
     }).join("") + "</div>";
-    var body = tab === "time" ? timeTab() : tab === "order" ? orderTab() : tab === "neg" ? negTab() : affixesTab();
+    var body = tab === "numbers" ? numbersTab() : tab === "time" ? timeTab() : tab === "order" ? orderTab() : tab === "neg" ? negTab() : affixesTab();
     return '<section><div class="page-head"><div><div class="sub">Appendix · How Indonesian works</div>' +
       "<h1>Grammar</h1></div></div>" + tabsHtml + body + "</section>";
   }
@@ -684,7 +767,7 @@
   function buildPrintBook() {
     var el = document.getElementById("print-book");
     var html = '<div class="pcover"><div class="kicker">A friendly pocket guide</div>' +
-      '<h1>Pocket Indonesian</h1><p style="font-size:15px;color:#6B6153">300 words &amp; expressions for travelers and curious beginners · pronunciation, meanings &amp; examples</p></div>';
+      '<h1>Pocket Indonesian</h1><p style="font-size:15px;color:#6B6153">600 words &amp; expressions for travelers and curious beginners · pronunciation, meanings &amp; examples</p></div>';
     CATEGORIES.forEach(function (c, i) {
       html += '<div class="pchap"><div class="kicker">Chapter ' + (i + 1) + " · words " + c.start + "–" + c.end + '</div>' +
         "<h2>" + esc(c.title) + '</h2><p class="pnote">' + esc(c.note) + "</p>";
@@ -759,6 +842,7 @@
   document.addEventListener("change", function (e) {
     if (e.target.id === "flash-scope") startFlash(e.target.value);
     else if (e.target.id === "quiz-scope") startQuiz(e.target.value, state.quizMode);
+    else if (e.target.id === "chapter-select") openChapter(Number(e.target.value));
   });
   document.addEventListener("input", function (e) {
     if (e.target.id === "search") { state.search = e.target.value; render(); }

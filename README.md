@@ -9,7 +9,7 @@ a grammar primer, and a printable book.
 
 ## Features
 
-- **Browse** all 300 words across 15 themed chapters, with pronunciation, meanings,
+- **Browse** all 600 words across 30 themed chapters, with pronunciation, meanings,
   casual forms, example sentences, and a culture note per chapter.
 - **Audio** — tap the ▶ button on any word or sentence to hear it (uses your
   browser's built-in Indonesian voice).
@@ -17,10 +17,11 @@ a grammar primer, and a printable book.
   tricky words resurface sooner. Decks: all, due for review, weak words, starred,
   or any chapter.
 - **Quiz** in three modes: multiple choice, pick-the-word, and type-it.
-- **Grammar** primer, in four tabs: the 8 key affixes (with a word-family explorer,
-  spelling-change tables, and a cheat sheet); time words and action markers (sudah,
-  belum, sedang, masih, akan, pernah, and more); basic sentence order; and negation
-  &amp; question formation.
+- **Grammar** primer, in five tabs: the 8 key affixes (with a word-family explorer,
+  spelling-change tables, and a cheat sheet); numbers and counting (teens, tens,
+  hundreds, thousands, clock time, dates, ordinals); time words and action markers
+  (sudah, belum, sedang, masih, akan, pernah, and more); basic sentence order; and
+  negation &amp; question formation.
 - **Progress** tracking, daily streak + goal, word of the day, favorites — all saved
   in your browser (localStorage).
 - **Light / Sepia / Dark** themes.
@@ -31,7 +32,7 @@ a grammar primer, and a printable book.
 ```
 index.html        Markup shell
 css/styles.css     All styling (theme variables + components)
-js/data.js         The 300 words + grammar data
+js/data.js         The 600 words + grammar data
 js/app.js          Application logic (vanilla JS)
 ```
 
@@ -51,5 +52,6 @@ js/app.js          Application logic (vanilla JS)
 
 ## Credits
 
-Content: *300 Useful Indonesian Words and Expressions*. Pronunciation uses simple
+Content: originally based on *300 Useful Indonesian Words and Expressions*, expanded
+with 280 additional intermediate words for daily life. Pronunciation uses simple
 English-style sound spelling.
