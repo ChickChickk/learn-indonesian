@@ -389,5 +389,83 @@ const NUMBER_MISTAKES = [
   {title:'Putting the month before the date',wrong:'Juli tanggal delapan',right:'tanggal delapan Juli',note:'Indonesian states the date number before the month, the reverse of “July 8.”'}
 ];
 
+const REPETITION = [
+  { id:'repPlural', label:'noun + noun', tag:'more than one (plural)', remember:'Repeat a noun for “more than one” without an exact number.', formula:'noun + noun',
+    uses:[{ derivations:[{from:'anak',to:'anak-anak',gloss:'children'},{from:'rumah',to:'rumah-rumah',gloss:'houses'},{from:'orang',to:'orang-orang',gloss:'people'}],
+      sentences:[{id:'Anak-anak sedang bermain.',en:'The children are playing.'}] }],
+    note:'Do not repeat the noun after a number or quantity word: dua buku (two books), banyak rumah (many houses) — the number already shows there is more than one.' },
+
+  { id:'repVerbVerb', label:'verb + verb', tag:'casual activity, or a repeated action', remember:'Doubling a verb either makes the activity sound casual and social, or shows it happens again and again — context tells you which.', formula:'verb + verb',
+    uses:[
+      { name:'Casual or social activity', derivations:[{from:'makan',to:'makan-makan',gloss:'have a casual meal together'},{from:'jalan',to:'jalan-jalan',gloss:'go for a stroll, browse, or travel for fun'},{from:'ngobrol',to:'ngobrol-ngobrol',gloss:'chat casually'}],
+        sentences:[{id:'Kami makan-makan di rumah teman.',en:'We had a casual meal at a friend’s house.'},{id:'Saya cuma jalan-jalan di mal.',en:'I’m just strolling around the mall.'}] },
+      { name:'Repeated or ongoing action', derivations:[{from:'mencari',to:'mencari-cari',gloss:'keep looking around'},{from:'memanggil',to:'memanggil-manggil',gloss:'call repeatedly'},{from:'bertanya',to:'bertanya-tanya',gloss:'keep wondering'}],
+        sentences:[{id:'Dia mencari-cari kuncinya.',en:'She keeps looking around for her keys.'},{id:'Saya bertanya-tanya kenapa dia pergi.',en:'I keep wondering why he left.'}] }],
+    note:'These two senses often blend in real speech — don’t worry about sorting every word into one box. The point that matters is that the doubled form is not a literal plural; it changes the feel or shape of the action.' },
+
+  { id:'repManner', label:'adjective + adjective', tag:'the way an action is done (manner)', remember:'Repeating a description says how something is done, and often sounds more natural than the single word.', formula:'adjective + adjective',
+    uses:[{ derivations:[{from:'pelan',to:'pelan-pelan',gloss:'slowly, carefully'},{from:'cepat',to:'cepat-cepat',gloss:'quickly, in a hurry'},{from:'baik',to:'baik-baik',gloss:'properly, carefully'},{from:'diam',to:'diam-diam',gloss:'secretly, quietly'}],
+      sentences:[{id:'Pelan-pelan, lantainya licin.',en:'Go slowly; the floor is slippery.'},{id:'Jaga diri baik-baik.',en:'Take good care of yourself.'},{id:'Dia pergi diam-diam.',en:'He left secretly.'}] }] },
+
+  { id:'repDistribution', label:'number + number', tag:'one by one, in pairs, or in equal groups', remember:'Repeating a number says things are handled one at a time or split into equal groups.', formula:'number + number',
+    uses:[{ derivations:[{from:'satu',to:'satu-satu',gloss:'one by one'},{from:'dua',to:'dua-dua',gloss:'two at a time'},{from:'tiga',to:'tiga-tiga',gloss:'three at a time'},{from:'masing',to:'masing-masing',gloss:'each; respectively'}],
+      sentences:[{id:'Silakan masuk satu-satu.',en:'Please enter one by one.'},{id:'Mereka duduk dua-dua.',en:'They sit in pairs.'},{id:'Masing-masing orang mendapat satu tiket.',en:'Each person receives one ticket.'}] }] },
+
+  { id:'repFrequency', label:'frequency word + word', tag:'how often something happens', remember:'These are best learned as whole phrases rather than built from a rule.', formula:'frequency word + word',
+    uses:[{ derivations:[{from:'kadang',to:'kadang-kadang',gloss:'sometimes'},{from:'sekali',to:'sekali-sekali',gloss:'once in a while'},{from:'sering',to:'sering-sering',gloss:'often, more often'},{from:'jarang',to:'jarang-jarang',gloss:'very rarely'}],
+      sentences:[{id:'Saya kadang-kadang memasak.',en:'I sometimes cook.'},{id:'Datang sering-sering, ya.',en:'Come visit more often.'}] }] },
+
+  { id:'repFixed', label:'fixed expressions', tag:'a special meaning you cannot guess from the root', remember:'These should be memorized as complete vocabulary, not built from a rule.', formula:'(memorize as one word)',
+    uses:[{ derivations:[{from:'hati',to:'hati-hati',gloss:'be careful'},{from:'tiba',to:'tiba-tiba',gloss:'suddenly'},{from:'kira',to:'kira-kira',gloss:'approximately, roughly'},{from:'pura',to:'pura-pura',gloss:'pretend'},{from:'sia',to:'sia-sia',gloss:'useless, in vain'},{from:'oleh',to:'oleh-oleh',gloss:'souvenir'},{from:'laba',to:'laba-laba',gloss:'spider'}],
+      sentences:[{id:'Hati-hati di jalan.',en:'Be careful on the way.'},{id:'Dia tiba-tiba pergi.',en:'He suddenly left.'},{id:'Harganya kira-kira lima puluh ribu.',en:'The price is approximately fifty thousand.'}] }],
+    note:'hati alone means “heart” — hati-hati does not mean “many hearts.” The repeated form is its own word with its own meaning.' }
+];
+
+const REPETITION_GUIDE = [
+  {q:'Do you mean more than one, without an exact number?',a:'Repeat the noun.',example:'anak-anak — children'},
+  {q:'Is the activity casual, social, or just for fun?',a:'Repeat the verb.',example:'jalan-jalan — go out or travel for fun'},
+  {q:'Does the action happen again and again?',a:'Repeat the verb.',example:'mencari-cari — keep looking around'},
+  {q:'Are you describing how something is done?',a:'Repeat the description.',example:'pelan-pelan — slowly or carefully'},
+  {q:'Do you mean one by one or in equal groups?',a:'Repeat the number.',example:'satu-satu — one by one'},
+  {q:'Is it a fixed expression?',a:'Learn the whole word as vocabulary.',example:'tiba-tiba — suddenly'}
+];
+
+const REPETITION_COMPARE = [
+  {word:'anak',repeated:'anak-anak',meaning:'children'},
+  {word:'jalan',repeated:'jalan-jalan',meaning:'stroll, browse, or travel for fun'},
+  {word:'makan',repeated:'makan-makan',meaning:'have a casual meal together'},
+  {word:'lihat',repeated:'lihat-lihat',meaning:'look around'},
+  {word:'cari',repeated:'mencari-cari',meaning:'keep looking around'},
+  {word:'pelan',repeated:'pelan-pelan',meaning:'slowly or carefully'},
+  {word:'satu',repeated:'satu-satu',meaning:'one by one'},
+  {word:'kadang',repeated:'kadang-kadang',meaning:'sometimes'},
+  {word:'hati',repeated:'hati-hati',meaning:'be careful'},
+  {word:'tiba',repeated:'tiba-tiba',meaning:'suddenly'}
+];
+
+const REPETITION_INFORMAL = [
+  {full:'jalan-jalan',short:'jalan2'},
+  {full:'kadang-kadang',short:'kadang2'},
+  {full:'hati-hati',short:'hati2'},
+  {full:'masing-masing',short:'masing2'}
+];
+
+const REPETITION_QUICK_REF = [
+  {meaning:'More than one, no exact number',formula:'noun + noun',example:'anak-anak'},
+  {meaning:'Casual or fun activity',formula:'verb + verb',example:'jalan-jalan'},
+  {meaning:'Action happens repeatedly',formula:'verb + verb',example:'mencari-cari'},
+  {meaning:'The way an action is done',formula:'adjective + adjective',example:'pelan-pelan'},
+  {meaning:'One by one or in equal groups',formula:'number + number',example:'satu-satu'},
+  {meaning:'Frequency',formula:'fixed phrase',example:'kadang-kadang'},
+  {meaning:'Fixed expression',formula:'memorize as vocabulary',example:'tiba-tiba'}
+];
+
+const REPETITION_MISTAKES = [
+  {title:'Repeating a noun after a number or quantity word',wrong:'dua buku-buku, banyak rumah-rumah',right:'dua buku, banyak rumah',note:'The number or quantity word already shows the plural meaning, so the noun itself does not repeat.'},
+  {title:'Assuming a repeated form is just the plural of the root',wrong:'thinking hati-hati means “hearts”',right:'hati-hati means “be careful”',note:'Fixed expressions like hati-hati, tiba-tiba, and kira-kira carry their own meaning — they are not the plural of the root word.'},
+  {title:'Using a casual repeated verb for a routine or formal action',wrong:'Saya makan-makan sendirian di kantor.',right:'Saya makan di kantor.',note:'makan-makan sounds social and relaxed — use the plain verb for an ordinary or formal action.'}
+];
+
 window.DATA = { CATEGORIES, WORDS, AFFIXES, FAMILIES, SOUND, SUMMARY, TIME_WORDS, MARKERS, TIME_COMPARE, ONE_VERB_TABLE, TIME_QUICK_REF, TIME_MISTAKES, SENTENCE_ORDER, NEGATION, QUESTIONS,
-  NUMBER_BASICS, NUMBER_BASIC_EXAMPLES, NUMBER_BUILDING, NUMBER_CLASSIFIERS, NUMBER_ASKING, NUMBER_PRICES, NUMBER_TIME, NUMBER_DATES, NUMBER_ORDINALS, NUMBER_DURATION, NUMBER_OTHER_FORMS, ONE_NUMBER_TABLE, NUMBER_QUICK_REF, NUMBER_MISTAKES };
+  NUMBER_BASICS, NUMBER_BASIC_EXAMPLES, NUMBER_BUILDING, NUMBER_CLASSIFIERS, NUMBER_ASKING, NUMBER_PRICES, NUMBER_TIME, NUMBER_DATES, NUMBER_ORDINALS, NUMBER_DURATION, NUMBER_OTHER_FORMS, ONE_NUMBER_TABLE, NUMBER_QUICK_REF, NUMBER_MISTAKES,
+  REPETITION, REPETITION_GUIDE, REPETITION_COMPARE, REPETITION_INFORMAL, REPETITION_QUICK_REF, REPETITION_MISTAKES };

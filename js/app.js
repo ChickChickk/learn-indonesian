@@ -14,6 +14,8 @@
       NUMBER_TIME = D.NUMBER_TIME, NUMBER_DATES = D.NUMBER_DATES, NUMBER_ORDINALS = D.NUMBER_ORDINALS,
       NUMBER_DURATION = D.NUMBER_DURATION, NUMBER_OTHER_FORMS = D.NUMBER_OTHER_FORMS, ONE_NUMBER_TABLE = D.ONE_NUMBER_TABLE,
       NUMBER_QUICK_REF = D.NUMBER_QUICK_REF, NUMBER_MISTAKES = D.NUMBER_MISTAKES;
+  var REPETITION = D.REPETITION, REPETITION_GUIDE = D.REPETITION_GUIDE, REPETITION_COMPARE = D.REPETITION_COMPARE, REPETITION_INFORMAL = D.REPETITION_INFORMAL,
+      REPETITION_QUICK_REF = D.REPETITION_QUICK_REF, REPETITION_MISTAKES = D.REPETITION_MISTAKES;
 
   var THEMES = ["light", "sepia", "dark"];
   var INT = [0, 0, 1, 3, 7, 21]; // Leitner box → days until due
@@ -535,7 +537,7 @@
       rows.map(function (r) { return "<tr><td>" + esc(r.begins) + '</td><td class="form">' + esc(r.form) + '</td><td class="ex">' + esc(r.ex) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }
   var BASIC_AFFIX_IDS = ["me", "ber", "pe", "an"];
-  var GRAMMAR_TABS = [["affixes", "Affixes"], ["numbers", "Numbers"], ["time", "Time & Aspect"], ["order", "Sentence Order"], ["neg", "Negation & Questions"]];
+  var GRAMMAR_TABS = [["affixes", "Affixes"], ["numbers", "Numbers"], ["time", "Time & Aspect"], ["order", "Sentence Order"], ["neg", "Negation & Questions"], ["repeat", "Repetition"]];
 
   function exLine(s) {
     return '<div class="ex-line">' + speakBtn(s.id, 30) + '<span class="id">“' + esc(s.id) + '”</span><span class="en">' + esc(s.en) + "</span></div>";
@@ -660,6 +662,34 @@
       '<p class="grammar-intro" style="margin-top:16px">' + esc(QUESTIONS.note) + "</p>";
   }
 
+  function repetitionTab() {
+    return '<p class="grammar-intro">Indonesian often repeats a word to add a new meaning — the repeated form does not always mean “more than one.” It can show a plural, a casual activity, a repeated action, the way an action is done, distribution, frequency, or a fixed expression. The rule to remember: repeat a word only when the repetition adds one of these specific meanings.</p>' +
+      '<div class="rule"><h2>Which pattern do you need?</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Ask yourself what meaning you want, then repeat that word.</p>' +
+      '<div class="mistakes">' + REPETITION_GUIDE.map(function (g) {
+        return '<div class="mistake"><div class="mistake-title">' + esc(g.q) + "</div>" +
+          '<div class="right">→ ' + esc(g.a) + "</div>" +
+          "<p>" + esc(g.example) + "</p></div>";
+      }).join("") + "</div>" +
+      '<div class="rule"><h2>Six patterns</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">Tap a card to open it, and tap ▶ to hear the examples.</p>' +
+      '<div class="affix-list">' + REPETITION.map(affixCard).join("") + "</div>" +
+      '<div class="rule"><h2>Quick comparison</h2><div class="line"></div></div>' +
+      refRows("Normal word vs. repeated form", ["Normal word", "Repeated form", "New meaning"], REPETITION_COMPARE.map(function (r) { return [r.word, r.repeated, r.meaning]; })) +
+      '<div class="rule"><h2>Informal writing</h2><div class="line"></div></div>' +
+      '<p class="grammar-intro" style="margin-bottom:14px">In casual text messages, Indonesians often write the number 2 instead of repeating the word. This is common in chats, but should not be used in formal writing.</p>' +
+      refRows("Shorthand", ["Full form", "Informal shorthand"], REPETITION_INFORMAL.map(function (r) { return [r.full, r.short]; })) +
+      '<div class="rule"><h2>Quick reference</h2><div class="line"></div></div>' +
+      refRows("Formula summary", ["Meaning", "Formula", "Example"], REPETITION_QUICK_REF.map(function (r) { return [r.meaning, r.formula, r.example]; }), true) +
+      '<div class="rule"><h2>Common beginner mistakes</h2><div class="line"></div></div>' +
+      '<div class="mistakes">' + REPETITION_MISTAKES.map(function (m) {
+        return '<div class="mistake"><div class="mistake-title">' + esc(m.title) + "</div>" +
+          (m.wrong ? '<div class="wrong">✗ ' + esc(m.wrong) + "</div>" : "") +
+          '<div class="right">✓ ' + esc(m.right) + "</div>" +
+          "<p>" + esc(m.note) + "</p></div>";
+      }).join("") + "</div>";
+  }
+
   function numbersTab() {
     return '<p class="grammar-intro">Indonesian numbers are refreshingly logical. Once you know 0 to 10, you build almost any number by stacking a few simple blocks — belas, puluh, ratus, ribu, juta. The same numbers also handle prices, ages, dates, and clock time, so a little practice here goes a long way.</p>' +
       '<div class="rule"><h2>Basic numbers: 0–10</h2><div class="line"></div></div>' +
@@ -729,7 +759,7 @@
     var tabsHtml = '<div class="family-tabs grammar-tabs">' + GRAMMAR_TABS.map(function (t) {
       return '<button class="' + (tab === t[0] ? "active" : "") + '" data-act="gtab" data-arg="' + t[0] + '">' + t[1] + "</button>";
     }).join("") + "</div>";
-    var body = tab === "numbers" ? numbersTab() : tab === "time" ? timeTab() : tab === "order" ? orderTab() : tab === "neg" ? negTab() : affixesTab();
+    var body = tab === "numbers" ? numbersTab() : tab === "time" ? timeTab() : tab === "order" ? orderTab() : tab === "neg" ? negTab() : tab === "repeat" ? repetitionTab() : affixesTab();
     return '<section><div class="page-head"><div><div class="sub">Appendix · How Indonesian works</div>' +
       "<h1>Grammar</h1></div></div>" + tabsHtml + body + "</section>";
   }
