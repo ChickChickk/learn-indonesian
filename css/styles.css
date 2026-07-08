@@ -91,6 +91,8 @@ a:hover { color: var(--accent2); }
 .app { max-width: 1120px; margin: 0 auto; padding: 36px 24px 80px; }
 .app.narrow > section { max-width: 640px; margin: 0 auto; }
 .site-footer { text-align: center; padding: 30px 20px 50px; color: var(--muted2); font-size: 13px; }
+.site-footer span { display: block; }
+.site-footer .credit { margin-top: 6px; font-size: 11px; opacity: 0.75; }
 
 .kicker { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .rule { display: flex; align-items: center; gap: 16px; margin: 46px 0 22px; }
